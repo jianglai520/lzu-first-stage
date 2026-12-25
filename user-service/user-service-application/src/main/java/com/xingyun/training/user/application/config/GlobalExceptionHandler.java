@@ -8,6 +8,7 @@ import com.xingyun.training.user.common.exception.BizException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -43,6 +44,16 @@ public class GlobalExceptionHandler {
                 .orElse(UserServiceErrorCode.PARAM_ERROR.getMessage());
         return ResponseEntity.badRequest()
                 .body(ResponseUtil.error(UserServiceErrorCode.PARAM_ERROR.getCode(), message));
+    }
+
+    /**
+     * 处理缺少请求体、请求体为空或 JSON 解析失败，统一转为 400 参数错误。
+     * 不向客户端返回 Jackson 内部异常细节。
+     */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponse<Void>> handleUnreadableBody(HttpMessageNotReadableException e) {
+        return ResponseEntity.badRequest()
+                .body(ResponseUtil.error(UserServiceErrorCode.PARAM_ERROR.getCode(), "请求体格式错误"));
     }
 
     @ExceptionHandler(Exception.class)

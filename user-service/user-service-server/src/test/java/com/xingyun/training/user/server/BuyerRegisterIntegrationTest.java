@@ -163,6 +163,24 @@ class BuyerRegisterIntegrationTest {
         assertFalse(enabledBody.path("data").path("token").asText().isBlank());
     }
 
+    @Test
+    void emptyRequestBodyShouldReturnBadRequest() throws Exception {
+        // Arrange: 与 Apifox 中空 Body 的请求一致，Content-Type 是 JSON，但没有请求体。
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        HttpEntity<Void> request = new HttpEntity<>(headers);
+
+        // Act
+        ResponseEntity<String> response = restTemplate.exchange(
+                url("/api/buyers/register"), HttpMethod.POST, request, String.class);
+
+        // Assert: 缺少请求体是客户端参数错误，不应落成 500。
+        assertEquals(400, response.getStatusCode().value(), response.getBody());
+        JsonNode body = objectMapper.readTree(response.getBody());
+        assertEquals(400, body.path("code").asInt());
+        assertEquals("请求体格式错误", body.path("message").asText());
+    }
+
 
     private String url(String path) {
         return "http://localhost:" + port + path;
