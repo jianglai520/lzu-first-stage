@@ -11,7 +11,7 @@ public final class SmsConstants {
     /** mock 短信服务默认地址 */
     public static final String DEFAULT_URL = "http://localhost:9999/mock/sms";
     /** 本地 mock 验证码 */
-    public static final String MOCK_CODE = "123456";
+    public static final String MOCK_CODE = "654321";
 
     private SmsConstants() {
     }

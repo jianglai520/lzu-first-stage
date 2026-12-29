@@ -107,7 +107,7 @@ public class AccountController {
     }
 
     /** 修改密码。 */
-    @Operation(summary = "修改密码", description = "需携带 Bearer Token，校验原密码后更新为新密码（W1 作业待补全实现）")
+    @Operation(summary = "修改密码", description = "需携带 Bearer Token，校验原密码后更新为新密码")
     @PutMapping(UserApiConstants.PATH_ACCOUNT_PASSWORD)
     public ApiResponse<Void> changePassword(
             @Parameter(description = "账号 ID", example = "1")
