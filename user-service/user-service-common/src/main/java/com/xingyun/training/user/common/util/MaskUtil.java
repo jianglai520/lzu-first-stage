@@ -21,12 +21,14 @@ public final class MaskUtil {
     }
 
     /**
-     * 手机号脱敏：保留前 3 位和后 4 位。
+     * 手机号脱敏：保留前 3 位和后 4 位。(字符串拼接的方式实现手机号脱敏)
      */
     public static String maskPhone(String phone) {
+        // 前置校验
         if (phone == null || phone.length() < MIN_PHONE_LENGTH) {
             return phone;
         }
+        // substring(0, PREFIX_LENGTH)前缀，MASK是掩码，substring(phone.length() - SUFFIX_LENGTH)是后缀
         return phone.substring(0, PREFIX_LENGTH) + MASK
                 + phone.substring(phone.length() - SUFFIX_LENGTH);
     }
